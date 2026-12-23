@@ -20,4 +20,5 @@ object Group {
     const val INFO_BOX = "InfoBox"
     const val ICON_BUTTON = "Icon Button"
     const val COMPAT = "Compat"
+    const val QUANTITY_PICKER = "Quantity Picker"
 }

@@ -25,6 +25,7 @@ import com.trendyol.design.core.icon.icons.fill.PauseButton
 import com.trendyol.design.core.icon.icons.fill.Percentage
 import com.trendyol.design.core.icon.icons.fill.PlayButton
 import com.trendyol.design.core.icon.icons.fill.PlayGradient
+import com.trendyol.design.core.icon.icons.fill.Plus
 import com.trendyol.design.core.icon.icons.fill.RunningOut
 import com.trendyol.design.core.icon.icons.fill.SaveSelected
 import com.trendyol.design.core.icon.icons.fill.Search
@@ -34,6 +35,7 @@ import com.trendyol.design.core.icon.icons.fill.StateOrder
 import com.trendyol.design.core.icon.icons.fill.StatePin
 import com.trendyol.design.core.icon.icons.fill.StateRefresh
 import com.trendyol.design.core.icon.icons.fill.StateWarningInfoDefault
+import com.trendyol.design.core.icon.icons.fill.Subtract
 import com.trendyol.design.core.icon.icons.fill.Tick
 import com.trendyol.design.core.icon.icons.fill.Trash
 import com.trendyol.design.core.icon.icons.outline.*
@@ -74,6 +76,7 @@ internal class AllIconsTest(
             arrayOf("Percentage", KPIcons.Fill.Percentage),
             arrayOf("PlayButton", KPIcons.Fill.PlayButton),
             arrayOf("PlayGradient", KPIcons.Fill.PlayGradient),
+            arrayOf("Plus", KPIcons.Fill.Plus),
             arrayOf("RunningOut", KPIcons.Fill.RunningOut),
             arrayOf("SaveSelected", KPIcons.Fill.SaveSelected),
             arrayOf("Search", KPIcons.Fill.Search),
@@ -82,6 +85,7 @@ internal class AllIconsTest(
             arrayOf("StateOrder", KPIcons.Fill.StateOrder),
             arrayOf("StatePin", KPIcons.Fill.StatePin),
             arrayOf("StateRefresh", KPIcons.Fill.StateRefresh),
+            arrayOf("Subtract", KPIcons.Fill.Subtract),
             arrayOf("Tick", KPIcons.Fill.Tick),
             arrayOf("Trash", KPIcons.Fill.Trash),
             arrayOf("WarningInfoStateDefaultIcon", KPIcons.Fill.StateWarningInfoDefault),
