@@ -56,7 +56,7 @@ jobs:
 
       - name: Setup Android SDK
         if: steps.skip-check.outputs.skip != 'true'
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Enable KVM
         if: steps.skip-check.outputs.skip != 'true'
