@@ -33,6 +33,7 @@ object Component {
     const val PERCENTAGE_ICON = "Percentage"
     const val PLAY_BUTTON_ICON = "PlayButton"
     const val PLAY_GRADIENT_ICON = "PlayGradient"
+    const val PLUS_ICON = "Plus"
     const val RUNNING_OUT_ICON = "RunningOut"
     const val SAVE_SELECTED_ICON = "SaveSelected"
     const val SEARCH_ICON = "Search"
@@ -41,6 +42,7 @@ object Component {
     const val STATE_ORDER_ICON = "StateOrder"
     const val STATE_PIN_ICON = "StatePin"
     const val STATE_REFRESH_ICON = "StateRefresh"
+    const val SUBTRACT_ICON = "Subtract"
     const val TICK_ICON = "Tick"
     const val TRASH_ICON = "Trash"
     const val WARNING_INFO_DEFAULT_ICON = "WarningInfoDefault"
@@ -132,4 +134,7 @@ object Component {
 
     const val STANDARD_ICON_BUTTON = "Standard Icon Button"
     const val CONTAINED_ICON_BUTTON = "Contained Icon Button"
+
+    const val QUANTITY_PICKER_HORIZONTAL = "Horizontal Quantity Picker"
+    const val QUANTITY_PICKER_VERTICAL = "Vertical Quantity Picker"
 }
