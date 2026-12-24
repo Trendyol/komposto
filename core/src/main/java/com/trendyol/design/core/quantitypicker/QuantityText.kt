@@ -2,7 +2,11 @@
 
 package com.trendyol.design.core.quantitypicker
 
-import androidx.compose.animation.Crossfade
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -14,11 +18,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
@@ -50,7 +54,14 @@ internal fun QuantityText(
                 .padding(horizontal = BackgroundCrossAxisPadding)
     }
 
-    val backgroundColor = if (showLoading) Color.Transparent else colors.quantityBackgroundColor
+    val animatedBackgroundColor by animateColorAsState(
+        targetValue = if (showLoading) {
+            colors.quantityBackgroundColor.copy(alpha = 0f)
+        } else {
+            colors.quantityBackgroundColor
+        },
+        label = "quantity_text_bg",
+    )
     val interactionSource = remember { MutableInteractionSource() }
     val clickableModifier = if (onQuantityTextClick != null) {
         Modifier.clickable(
@@ -68,7 +79,7 @@ internal fun QuantityText(
         modifier = modifier
             .then(axisModifier)
             .clip(CircleShape)
-            .background(color = backgroundColor, shape = CircleShape)
+            .background(color = animatedBackgroundColor, shape = CircleShape)
             .then(clickableModifier)
             .ovalQuantityMeasure(
                 direction = direction,
@@ -76,8 +87,10 @@ internal fun QuantityText(
             ),
         contentAlignment = Alignment.Center,
     ) {
-        Crossfade(
+        AnimatedContent(
             targetState = showLoading,
+            transitionSpec = { fadeIn() togetherWith fadeOut() },
+            contentAlignment = Alignment.Center,
             label = "quantity_text_loading",
         ) { loading ->
             if (loading) {

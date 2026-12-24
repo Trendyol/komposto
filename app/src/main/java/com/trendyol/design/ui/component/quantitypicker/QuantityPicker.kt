@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.tooling.preview.Preview
@@ -23,6 +25,8 @@ import com.trendyol.design.ui.component.common.Component
 import com.trendyol.design.ui.component.common.Group
 import com.trendyol.design.ui.theme.TrendyolTheme
 import com.trendyol.theme.KPDesign
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 @Preview(showBackground = true)
 @ShowkaseComposable(
@@ -74,7 +78,42 @@ internal fun QuantityPicker_Horizontal_Interactive_Collapsible() = TrendyolTheme
 @ShowkaseComposable(
     group = Group.QUANTITY_PICKER,
     name = Component.QUANTITY_PICKER_HORIZONTAL,
-    styleName = "3.States",
+    styleName = "3.Interactive - Loading",
+)
+@Composable
+internal fun QuantityPicker_Horizontal_Interactive_Loading() = TrendyolTheme {
+    var quantity by remember { mutableIntStateOf(1) }
+    var isLoading by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+
+    fun updateWithLoading(newQuantity: Int) {
+        scope.launch {
+            isLoading = true
+            delay(LOADING_SIMULATION_DELAY_MS)
+            quantity = newQuantity
+            isLoading = false
+        }
+    }
+
+    KPQuantityPicker(
+        quantityData = KPQuantityPickerData(
+            currentQuantity = quantity,
+            minQuantity = 0,
+            maxQuantity = 10,
+        ),
+        direction = KPQuantityPickerDirection.Horizontal,
+        collapsible = true,
+        showLoading = isLoading,
+        onAddClick = { updateWithLoading(quantity + 1) },
+        onSubtractClick = { if (quantity > 0) updateWithLoading(quantity - 1) },
+    )
+}
+
+@Preview(showBackground = true)
+@ShowkaseComposable(
+    group = Group.QUANTITY_PICKER,
+    name = Component.QUANTITY_PICKER_HORIZONTAL,
+    styleName = "4.States",
 )
 @Composable
 internal fun QuantityPicker_Horizontal_States() = TrendyolTheme {
@@ -177,7 +216,42 @@ internal fun QuantityPicker_Vertical_Interactive_Collapsible() = TrendyolTheme {
 @ShowkaseComposable(
     group = Group.QUANTITY_PICKER,
     name = Component.QUANTITY_PICKER_VERTICAL,
-    styleName = "3.States",
+    styleName = "3.Interactive - Loading",
+)
+@Composable
+internal fun QuantityPicker_Vertical_Interactive_Loading() = TrendyolTheme {
+    var quantity by remember { mutableIntStateOf(1) }
+    var isLoading by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+
+    fun updateWithLoading(newQuantity: Int) {
+        scope.launch {
+            isLoading = true
+            delay(LOADING_SIMULATION_DELAY_MS)
+            quantity = newQuantity
+            isLoading = false
+        }
+    }
+
+    KPQuantityPicker(
+        quantityData = KPQuantityPickerData(
+            currentQuantity = quantity,
+            minQuantity = 0,
+            maxQuantity = 10,
+        ),
+        direction = KPQuantityPickerDirection.Vertical,
+        collapsible = true,
+        showLoading = isLoading,
+        onAddClick = { updateWithLoading(quantity + 1) },
+        onSubtractClick = { if (quantity > 0) updateWithLoading(quantity - 1) },
+    )
+}
+
+@Preview(showBackground = true)
+@ShowkaseComposable(
+    group = Group.QUANTITY_PICKER,
+    name = Component.QUANTITY_PICKER_VERTICAL,
+    styleName = "4.States",
 )
 @Composable
 internal fun QuantityPicker_Vertical_States() = TrendyolTheme {
@@ -224,3 +298,5 @@ internal fun QuantityPicker_Vertical_States() = TrendyolTheme {
         )
     }
 }
+
+private const val LOADING_SIMULATION_DELAY_MS = 800L
