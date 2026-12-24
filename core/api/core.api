@@ -942,6 +942,10 @@ public final class com/trendyol/design/core/icon/icons/fill/PlayGradientKt {
 	public static final fun getPlayGradient (Lcom/trendyol/design/core/icon/KPIcons$Fill;)Landroidx/compose/ui/graphics/vector/ImageVector;
 }
 
+public final class com/trendyol/design/core/icon/icons/fill/PlusKt {
+	public static final fun getPlus (Lcom/trendyol/design/core/icon/KPIcons$Fill;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
 public final class com/trendyol/design/core/icon/icons/fill/RunningOutKt {
 	public static final fun getRunningOut (Lcom/trendyol/design/core/icon/KPIcons$Fill;)Landroidx/compose/ui/graphics/vector/ImageVector;
 }
@@ -972,6 +976,10 @@ public final class com/trendyol/design/core/icon/icons/fill/StatePinKt {
 
 public final class com/trendyol/design/core/icon/icons/fill/StateRefreshKt {
 	public static final fun getStateRefresh (Lcom/trendyol/design/core/icon/KPIcons$Fill;)Landroidx/compose/ui/graphics/vector/ImageVector;
+}
+
+public final class com/trendyol/design/core/icon/icons/fill/SubtractKt {
+	public static final fun getSubtract (Lcom/trendyol/design/core/icon/KPIcons$Fill;)Landroidx/compose/ui/graphics/vector/ImageVector;
 }
 
 public final class com/trendyol/design/core/icon/icons/fill/TickKt {
@@ -1797,6 +1805,133 @@ public final class com/trendyol/design/core/price/PriceModel {
 
 public abstract interface class com/trendyol/design/core/price/PriceStyle {
 	public abstract fun getPriceModel ()Lcom/trendyol/design/core/price/PriceModel;
+}
+
+public final class com/trendyol/design/core/quantitypicker/KPQuantityPickerColors {
+	public static final field $stable I
+	public synthetic fun <init> (JJJJJJJJJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1-0d7_KjU ()J
+	public final fun component2-0d7_KjU ()J
+	public final fun component3-0d7_KjU ()J
+	public final fun component4-0d7_KjU ()J
+	public final fun component5-0d7_KjU ()J
+	public final fun component6-0d7_KjU ()J
+	public final fun component7-0d7_KjU ()J
+	public final fun component8-0d7_KjU ()J
+	public final fun component9-0d7_KjU ()J
+	public final fun copy-5r9EGqc (JJJJJJJJJ)Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerColors;
+	public static synthetic fun copy-5r9EGqc$default (Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerColors;JJJJJJJJJILjava/lang/Object;)Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerColors;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBorderColor-0d7_KjU ()J
+	public final fun getCollapsedAddBackgroundColor-0d7_KjU ()J
+	public final fun getCollapsedAddIconColor-0d7_KjU ()J
+	public final fun getContainerColor-0d7_KjU ()J
+	public final fun getDisabledIconColor-0d7_KjU ()J
+	public final fun getIconColor-0d7_KjU ()J
+	public final fun getProgressColor-0d7_KjU ()J
+	public final fun getQuantityBackgroundColor-0d7_KjU ()J
+	public final fun getQuantityTextColor-0d7_KjU ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/trendyol/design/core/quantitypicker/KPQuantityPickerData {
+	public static final field $stable I
+	public static final field Companion Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerData$Companion;
+	public static final field NO_LIMIT I
+	public fun <init> ()V
+	public fun <init> (III)V
+	public synthetic fun <init> (IIIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()I
+	public final fun copy (III)Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerData;
+	public static synthetic fun copy$default (Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerData;IIIILjava/lang/Object;)Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerData;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCurrentQuantity ()I
+	public final fun getMaxQuantity ()I
+	public final fun getMinQuantity ()I
+	public fun hashCode ()I
+	public final fun isAddEnabled ()Z
+	public final fun isExpanded ()Z
+	public final fun isRemoveMode ()Z
+	public final fun isSubtractEnabled ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/trendyol/design/core/quantitypicker/KPQuantityPickerData$Companion {
+}
+
+public final class com/trendyol/design/core/quantitypicker/KPQuantityPickerDefaults {
+	public static final field $stable I
+	public static final field ADD_CONTENT_DESCRIPTION Ljava/lang/String;
+	public static final field INSTANCE Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerDefaults;
+	public static final field REMOVE_CONTENT_DESCRIPTION Ljava/lang/String;
+	public static final field SUBTRACT_CONTENT_DESCRIPTION Ljava/lang/String;
+	public final fun colors-J08w3-E (JJJJJJJJJLandroidx/compose/runtime/Composer;II)Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerColors;
+	public final fun getBorderWidth-D9Ej5fM ()F
+	public final fun getDefaultHeight-D9Ej5fM ()F
+	public final fun getDefaultWidth-D9Ej5fM ()F
+	public final fun getShape ()Landroidx/compose/ui/graphics/Shape;
+	public final fun getTextStyle (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
+	public final fun icons (Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;)Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerIcons;
+	public static synthetic fun icons$default (Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerDefaults;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;ILjava/lang/Object;)Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerIcons;
+}
+
+public final class com/trendyol/design/core/quantitypicker/KPQuantityPickerDirection : java/lang/Enum {
+	public static final field Horizontal Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerDirection;
+	public static final field Vertical Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerDirection;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerDirection;
+	public static fun values ()[Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerDirection;
+}
+
+public final class com/trendyol/design/core/quantitypicker/KPQuantityPickerIcons {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;)V
+	public synthetic fun <init> (Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun component1 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun component2 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun component3 ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun copy (Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;)Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerIcons;
+	public static synthetic fun copy$default (Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerIcons;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;Landroidx/compose/ui/graphics/vector/ImageVector;ILjava/lang/Object;)Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerIcons;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAddIcon ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getRemoveIcon ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public final fun getSubtractIcon ()Landroidx/compose/ui/graphics/vector/ImageVector;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/trendyol/design/core/quantitypicker/KPQuantityPickerKt {
+	public static final fun KPQuantityPicker-9rhh4-4 (Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerData;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function0;Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerDirection;Lcom/trendyol/design/core/quantitypicker/QuantityPickerStyle;ZZLcom/trendyol/design/core/quantitypicker/KPQuantityPickerColors;Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerIcons;Landroidx/compose/ui/text/TextStyle;Landroidx/compose/ui/graphics/Shape;FLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroidx/compose/runtime/Composer;III)V
+}
+
+public abstract interface class com/trendyol/design/core/quantitypicker/KPQuantityPickerStyle : com/trendyol/design/core/quantitypicker/QuantityPickerStyle {
+}
+
+public final class com/trendyol/design/core/quantitypicker/KPQuantityPickerStyle$Default : com/trendyol/design/core/quantitypicker/KPQuantityPickerStyle {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerStyle$Default;
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getBorderWidth-D9Ej5fM ()F
+	public fun getColors (Landroidx/compose/runtime/Composer;I)Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerColors;
+	public fun getDefaultHeight-D9Ej5fM ()F
+	public fun getDefaultWidth-D9Ej5fM ()F
+	public fun getShape ()Landroidx/compose/ui/graphics/Shape;
+	public fun getTextStyle (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/trendyol/design/core/quantitypicker/QuantityPickerStyle {
+	public abstract fun getBorderWidth-D9Ej5fM ()F
+	public abstract fun getColors (Landroidx/compose/runtime/Composer;I)Lcom/trendyol/design/core/quantitypicker/KPQuantityPickerColors;
+	public abstract fun getDefaultHeight-D9Ej5fM ()F
+	public abstract fun getDefaultWidth-D9Ej5fM ()F
+	public abstract fun getShape ()Landroidx/compose/ui/graphics/Shape;
+	public abstract fun getTextStyle (Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/TextStyle;
 }
 
 public final class com/trendyol/design/core/radiobutton/ComposableSingletons$TrendyolRadioButtonKt {
