@@ -1,3 +1,39 @@
+public final class com/trendyol/theme/DefaultColors {
+	public static final field $stable I
+	public static final field INSTANCE Lcom/trendyol/theme/DefaultColors;
+	public final fun getColorBackground-0d7_KjU ()J
+	public final fun getColorBlue-0d7_KjU ()J
+	public final fun getColorBlueVariant1-0d7_KjU ()J
+	public final fun getColorBlueVariant2-0d7_KjU ()J
+	public final fun getColorBorder-0d7_KjU ()J
+	public final fun getColorDarkBorder-0d7_KjU ()J
+	public final fun getColorDarkGreen-0d7_KjU ()J
+	public final fun getColorGreen-0d7_KjU ()J
+	public final fun getColorGreenVariant1-0d7_KjU ()J
+	public final fun getColorGreenVariant2-0d7_KjU ()J
+	public final fun getColorLightWhite-0d7_KjU ()J
+	public final fun getColorOnPrimary-0d7_KjU ()J
+	public final fun getColorOnSurfaceVariant1-0d7_KjU ()J
+	public final fun getColorOnSurfaceVariant2-0d7_KjU ()J
+	public final fun getColorOnSurfaceVariant3-0d7_KjU ()J
+	public final fun getColorPink-0d7_KjU ()J
+	public final fun getColorPinkVariant1-0d7_KjU ()J
+	public final fun getColorPinkVariant2-0d7_KjU ()J
+	public final fun getColorPrimary-0d7_KjU ()J
+	public final fun getColorPrimaryVariant1-0d7_KjU ()J
+	public final fun getColorPrimaryVariant2-0d7_KjU ()J
+	public final fun getColorStar-0d7_KjU ()J
+	public final fun getColorStarVariant1-0d7_KjU ()J
+	public final fun getColorStarVariant2-0d7_KjU ()J
+	public final fun getColorStarYellow-0d7_KjU ()J
+	public final fun getColorSurface-0d7_KjU ()J
+	public final fun getColorTransparent-0d7_KjU ()J
+	public final fun getColorTransparentBlack-0d7_KjU ()J
+	public final fun getColorWarning-0d7_KjU ()J
+	public final fun getColorWarningVariant1-0d7_KjU ()J
+	public final fun getColorWarningVariant2-0d7_KjU ()J
+}
+
 public final class com/trendyol/theme/KPDesign {
 	public static final field $stable I
 	public static final field INSTANCE Lcom/trendyol/theme/KPDesign;
