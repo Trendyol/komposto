@@ -37,6 +37,21 @@ public object KPQuantityPickerDefaults {
     public const val REMOVE_CONTENT_DESCRIPTION: String = "Remove"
 
     /**
+     * Default test tag for the subtract/remove action button.
+     */
+    public const val SUBTRACT_TEST_TAG: String = "quantity_picker_subtract"
+
+    /**
+     * Default test tag for the quantity text badge.
+     */
+    public const val TEXT_TEST_TAG: String = "quantity_picker_text"
+
+    /**
+     * Default test tag for the add action button.
+     */
+    public const val ADD_TEST_TAG: String = "quantity_picker_add"
+
+    /**
      * Default outer container shape for [KPQuantityPicker].
      */
     public val shape: Shape = CircleShape
@@ -102,5 +117,18 @@ public object KPQuantityPickerDefaults {
         addIcon = addIcon,
         subtractIcon = subtractIcon,
         removeIcon = removeIcon,
+    )
+
+    /**
+     * Creates a [KPQuantityPickerTestTags] instance using default test tags.
+     */
+    public fun testTags(
+        subtractTag: String = SUBTRACT_TEST_TAG,
+        textTag: String = TEXT_TEST_TAG,
+        addTag: String = ADD_TEST_TAG,
+    ): KPQuantityPickerTestTags = KPQuantityPickerTestTags(
+        subtractTag = subtractTag,
+        textTag = textTag,
+        addTag = addTag,
     )
 }

@@ -5,8 +5,10 @@ package quantitypicker
 import androidx.compose.ui.test.assertHasClickAction
 import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.trendyol.design.core.annotation.ExperimentalKompostoApi
@@ -218,5 +220,62 @@ internal class KPQuantityPickerInteractionTest {
         assertEquals(0, addCount)
         assertEquals(0, subtractCount)
         assertEquals(0, textClickCount)
+    }
+
+    @Test
+    fun defaultTestTags_areAppliedToSubElements() {
+        var addCount = 0
+        var subtractCount = 0
+        var textClickCount = 0
+
+        composeTestRule.setContent {
+            TrendyolTheme {
+                KPQuantityPicker(
+                    quantityData = KPQuantityPickerData(currentQuantity = 3),
+                    onAddClick = { addCount++ },
+                    onSubtractClick = { subtractCount++ },
+                    onQuantityTextClick = { textClickCount++ },
+                )
+            }
+        }
+
+        composeTestRule.onNodeWithTag(KPQuantityPickerDefaults.SUBTRACT_TEST_TAG)
+            .assertIsDisplayed()
+            .performClick()
+        composeTestRule.onNodeWithTag(KPQuantityPickerDefaults.TEXT_TEST_TAG)
+            .assertIsDisplayed()
+            .assertTextEquals("3")
+            .performClick()
+        composeTestRule.onNodeWithTag(KPQuantityPickerDefaults.ADD_TEST_TAG)
+            .assertIsDisplayed()
+            .performClick()
+
+        assertEquals(1, subtractCount)
+        assertEquals(1, textClickCount)
+        assertEquals(1, addCount)
+    }
+
+    @Test
+    fun customTestTags_overrideDefaultTestTags() {
+        composeTestRule.setContent {
+            TrendyolTheme {
+                KPQuantityPicker(
+                    quantityData = KPQuantityPickerData(currentQuantity = 4),
+                    onAddClick = {},
+                    onSubtractClick = {},
+                    testTags = KPQuantityPickerDefaults.testTags(
+                        subtractTag = "custom_subtract",
+                        textTag = "custom_text",
+                        addTag = "custom_add",
+                    ),
+                )
+            }
+        }
+
+        composeTestRule.onNodeWithTag("custom_subtract").assertIsDisplayed()
+        composeTestRule.onNodeWithTag("custom_text")
+            .assertIsDisplayed()
+            .assertTextEquals("4")
+        composeTestRule.onNodeWithTag("custom_add").assertIsDisplayed()
     }
 }
