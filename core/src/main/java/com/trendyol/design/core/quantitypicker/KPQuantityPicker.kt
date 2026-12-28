@@ -20,6 +20,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -63,6 +66,8 @@ import com.trendyol.theme.KPDesign
  * Defaults to [KPQuantityPickerDefaults.SUBTRACT_CONTENT_DESCRIPTION].
  * @param removeContentDescription Accessibility content description for the remove (trash) button.
  * Defaults to [KPQuantityPickerDefaults.REMOVE_CONTENT_DESCRIPTION].
+ * @param testTags Test tag configuration for the subtract, text, and add elements, exposed as resource IDs
+ * via `testTagsAsResourceId = true` on the root container. Defaults to [KPQuantityPickerDefaults.testTags].
  *
  * Example usage:
  * ```
@@ -93,6 +98,7 @@ public fun KPQuantityPicker(
     addContentDescription: String? = KPQuantityPickerDefaults.ADD_CONTENT_DESCRIPTION,
     subtractContentDescription: String? = KPQuantityPickerDefaults.SUBTRACT_CONTENT_DESCRIPTION,
     removeContentDescription: String? = KPQuantityPickerDefaults.REMOVE_CONTENT_DESCRIPTION,
+    testTags: KPQuantityPickerTestTags = KPQuantityPickerDefaults.testTags(),
 ) {
     val isContentVisible = !collapsible || quantityData.isExpanded || showLoading
     val targetContainerColor = if (isContentVisible) {
@@ -107,6 +113,7 @@ public fun KPQuantityPicker(
     )
 
     val containerModifier = modifier
+        .semantics { testTagsAsResourceId = true }
         .clip(shape)
         .background(color = animatedContainerColor, shape = shape)
         .border(width = borderWidth, color = colors.borderColor, shape = shape)
@@ -133,6 +140,8 @@ public fun KPQuantityPicker(
             ) {
                 AnimatedVisibility(visible = isContentVisible) {
                     QuantitySubtractButton(
+                        modifier = Modifier
+                            .testTag(testTags.subtractTag),
                         icons = icons,
                         colors = colors,
                         quantityData = quantityData,
@@ -144,6 +153,8 @@ public fun KPQuantityPicker(
                 }
                 AnimatedVisibility(visible = isContentVisible) {
                     QuantityText(
+                        modifier = Modifier
+                            .testTag(testTags.textTag),
                         quantity = quantityData.currentQuantity,
                         direction = direction,
                         colors = colors,
@@ -153,6 +164,8 @@ public fun KPQuantityPicker(
                     )
                 }
                 QuantityAddButton(
+                    modifier = Modifier
+                        .testTag(testTags.addTag),
                     icons = icons,
                     colors = colors,
                     quantityData = quantityData,
@@ -183,6 +196,8 @@ public fun KPQuantityPicker(
                 },
             ) {
                 QuantityAddButton(
+                    modifier = Modifier
+                        .testTag(testTags.addTag),
                     icons = icons,
                     colors = colors,
                     quantityData = quantityData,
@@ -192,6 +207,8 @@ public fun KPQuantityPicker(
                 )
                 AnimatedVisibility(visible = isContentVisible) {
                     QuantityText(
+                        modifier = Modifier
+                            .testTag(testTags.textTag),
                         quantity = quantityData.currentQuantity,
                         direction = direction,
                         colors = colors,
@@ -202,6 +219,8 @@ public fun KPQuantityPicker(
                 }
                 AnimatedVisibility(visible = isContentVisible) {
                     QuantitySubtractButton(
+                        modifier = Modifier
+                            .testTag(testTags.subtractTag),
                         icons = icons,
                         colors = colors,
                         quantityData = quantityData,

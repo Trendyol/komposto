@@ -1,6 +1,7 @@
 package com.trendyol.design.core.quantitypicker
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
@@ -10,6 +11,7 @@ import com.trendyol.design.core.annotation.ExperimentalKompostoApi
  * Predefined [QuantityPickerStyle] variants for [KPQuantityPicker].
  */
 @ExperimentalKompostoApi
+@Immutable
 public sealed interface KPQuantityPickerStyle : QuantityPickerStyle {
 
     /**
